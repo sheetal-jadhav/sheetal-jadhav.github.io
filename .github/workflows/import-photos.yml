@@ -1,0 +1,338 @@
+name: Import photography wall
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: Shared album link
+        required: true
+permissions:
+  contents: write
+  actions: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write page files
+        run: |
+          mkdir -p data static/js layouts/_default assets/css/extended
+          cat > content/photography.md <<'END_FILE'
+          ---
+          title: "Photography Excursions"
+          layout: "photography"
+          hidemeta: true
+          description: "Photography by Sheetal Jadhav."
+          ---
+          END_FILE
+          cat > data/photography.yaml <<'END_FILE'
+          themes:
+            - id: flamingo
+              title: Flamingo Days
+              photos:
+                - {file: flamingo-06, w: 1600, h: 1068, alt: "Flamingo standing on one leg in water lit orange by the sunset"}
+                - {file: flamingo-01, w: 1068, h: 1600, alt: "Two flamingos wading in calm grey-gold water"}
+                - {file: flamingo-05, w: 1600, h: 1068, alt: "Dense flock of pink flamingos above their reflections"}
+                - {file: flamingo-02, w: 1068, h: 1600, alt: "Flamingo opening its wings on glittering golden water"}
+                - {file: flamingo-04, w: 1068, h: 1600, alt: "Flock of flamingos seen through out-of-focus leaves"}
+                - {file: flamingo-03, w: 1068, h: 1600, alt: "Low sun over a wetland hut, framed by palm leaves"}
+            - id: bombay
+              title: Bombay Icons
+              photos:
+                - {file: bombay-06, w: 1600, h: 1067, alt: "Gateway of India held inside a crystal ball"}
+                - {file: bombay-01, w: 1280, h: 1600, alt: "Taj Mahal Palace corner tower in black and white, a bird flying past"}
+                - {file: bombay-09, w: 1600, h: 1067, alt: "Black and yellow taxi speeding past in streaks of light"}
+                - {file: bombay-07, w: 973, h: 1600, alt: "Red double-decker bus on a dark street"}
+                - {file: bombay-02, w: 1600, h: 900, alt: "Taj Mahal Palace hotel under a violet evening sky"}
+                - {file: bombay-05, w: 1600, h: 1600, alt: "Gothic station facade lit red at night, seen from below"}
+                - {file: bombay-03, w: 1600, h: 1067, alt: "Paper cup on a ledge with the lit Gateway of India behind"}
+                - {file: bombay-04, w: 1280, h: 1600, alt: "Domed Municipal Corporation building against blue sky and cloud"}
+                - {file: bombay-08, w: 1280, h: 1600, alt: "Municipal Corporation building glowing gold and red at night"}
+            - id: sea
+              title: Sea & Golden Hour
+              photos:
+                - {file: sea-03, w: 1584, h: 1600, alt: "Dog resting on rocks under a purple sunset sky"}
+                - {file: sea-01, w: 1600, h: 1067, alt: "Crow and a pair of sunglasses silhouetted against the sun"}
+                - {file: sea-06, w: 962, h: 1600, alt: "Orange evening water seen through a wire fence"}
+                - {file: sea-02, w: 1600, h: 900, alt: "Friends in silhouette by the sea at sunset"}
+                - {file: sea-09, w: 1200, h: 1600, alt: "Small red sun setting over the sea between mangroves"}
+                - {file: sea-05, w: 1600, h: 962, alt: "Tide pools reflecting a pale blue and pink sky"}
+                - {file: sea-08, w: 1600, h: 1200, alt: "Palm trees in silhouette by the sea at dusk"}
+                - {file: sea-10, w: 1200, h: 1600, alt: "Glowing yellow clouds above a colonnaded building"}
+                - {file: sea-04, w: 1600, h: 962, alt: "Sun breaking through storm clouds over the sea"}
+                - {file: sea-07, w: 1600, h: 1067, alt: "Bare tree against a pink and orange sky"}
+            - id: bappa
+              title: Bappa
+              photos:
+                - {file: bappa-04, w: 1068, h: 1600, alt: "Ganpati idol in a red turban"}
+                - {file: bappa-01, w: 1068, h: 1600, alt: "Ganpati idol in profile"}
+                - {file: bappa-05, w: 1600, h: 1067, alt: "Drummer striking a large dhol"}
+                - {file: bappa-03, w: 1068, h: 1600, alt: "Ganpati idol wearing a garland of red flowers"}
+                - {file: bappa-06, w: 1600, h: 1067, alt: "Saffron flags raised in front of a temple"}
+                - {file: bappa-02, w: 1068, h: 1600, alt: "Tall Ganpati idol carried through a street"}
+            - id: streets
+              title: Streets & Local Trains
+              photos:
+                - {file: streets-02, w: 1600, h: 1067, alt: "Curved maroon building with a white lace balcony"}
+                - {file: streets-03, w: 1200, h: 1600, alt: "Two local trains side by side in black and white"}
+                - {file: streets-06, w: 1067, h: 1600, alt: "Bright yellow house with motorbikes parked outside"}
+                - {file: streets-01, w: 1280, h: 1600, alt: "Handcart stacked with sacks in an old city lane"}
+                - {file: streets-04, w: 1200, h: 1600, alt: "Long view down the inside of a metro carriage"}
+                - {file: streets-05, w: 1067, h: 1600, alt: "Wooden balcony of an old house from below"}
+            - id: light
+              title: Playing with Light
+              photos:
+                - {file: light-01, w: 1600, h: 1067, alt: "Infinity sign drawn in light, repeated inside a crystal ball"}
+                - {file: light-04, w: 1067, h: 1600, alt: "Full moon behind a hanging string of bells and cloth birds"}
+                - {file: light-02, w: 1600, h: 1067, alt: "White spiral drawn in light beside a crystal ball"}
+                - {file: light-03, w: 1600, h: 1067, alt: "Lit glass seen from above, like a star map"}
+                - {file: light-05, w: 1600, h: 1067, alt: "Moon glowing through heavy blue clouds"}
+            - id: temples
+              title: Temples & Windmills
+              photos:
+                - {file: temples-06, w: 1600, h: 1200, alt: "Red temple in the middle of a tank, reached by a narrow bridge"}
+                - {file: temples-02, w: 1600, h: 900, alt: "Red and white windmill against a deep blue sky"}
+                - {file: temples-05, w: 1600, h: 900, alt: "Carved stone temple wall between painted red walls"}
+                - {file: temples-07, w: 1600, h: 1280, alt: "Horse standing under trees in long shadows"}
+                - {file: temples-01, w: 1600, h: 900, alt: "Row of windmills on a hazy ridge"}
+                - {file: temples-03, w: 1600, h: 1200, alt: "Sun setting beside a tall mast over a plain"}
+                - {file: temples-04, w: 1600, h: 1200, alt: "Pylon and trees in silhouette at dusk"}
+            - id: bw
+              title: Shapes & Shadows
+              photos:
+                - {file: bw-01, w: 973, h: 1600, alt: "Vaulted cathedral ceiling in black and white"}
+                - {file: bw-06, w: 1280, h: 1600, alt: "Raindrops on a broad leaf"}
+                - {file: bw-07, w: 838, h: 1600, alt: "Guitar strings and sound hole crossed by window shadows"}
+                - {file: bw-02, w: 973, h: 1600, alt: "Glass of water throwing light across a table"}
+                - {file: bw-08, w: 1200, h: 1600, alt: "Old dusty light bulb against a pale sky"}
+                - {file: bw-03, w: 973, h: 1600, alt: "Empty armchairs in a dark room by bright windows"}
+                - {file: bw-09, w: 900, h: 1600, alt: "Glass of wine in a dark room with bookshelves"}
+                - {file: bw-04, w: 962, h: 1600, alt: "Glass on a textured table in a band of sunlight"}
+                - {file: bw-05, w: 838, h: 1600, alt: "Open book in dappled light"}
+            - id: flowers
+              title: Flowers & Macro
+              photos:
+                - {file: flowers-05, w: 1200, h: 1600, alt: "Bright pink water lily above floating leaves"}
+                - {file: flowers-02, w: 1600, h: 1200, alt: "Close-up of a red hibiscus stamen"}
+                - {file: flowers-04, w: 1200, h: 1600, alt: "Yellow lily pads scattered on dark water"}
+                - {file: flowers-06, w: 1200, h: 1600, alt: "Peach water lily among dark green leaves"}
+                - {file: flowers-01, w: 838, h: 1600, alt: "Water drops along a long green leaf"}
+                - {file: flowers-03, w: 1200, h: 1600, alt: "Pink zinnia with a ring of yellow florets"}
+            - id: quiet
+              title: Tiny Details & Quiet Corners
+              photos:
+                - {file: quiet-07, w: 900, h: 1600, alt: "Spiral stairwell rising to a latticed window"}
+                - {file: quiet-04, w: 900, h: 1600, alt: "Single match head, close up"}
+                - {file: quiet-06, w: 1200, h: 1600, alt: "Sky framed by concrete buildings, seen from the ground"}
+                - {file: quiet-05, w: 1200, h: 1600, alt: "Misty green valley with a thin stream"}
+                - {file: quiet-03, w: 838, h: 1600, alt: "Rows of small metal beads catching the light"}
+                - {file: quiet-01, w: 838, h: 1600, alt: "Watch face with rose-gold hands"}
+                - {file: quiet-02, w: 838, h: 1600, alt: "Close-up of an almond's veined skin"}
+          END_FILE
+          cat > layouts/_default/photography.html <<'END_FILE'
+          {{- define "main" }}
+          {{- $d := site.Data.photography }}
+          <div class="pw" id="pw">
+            <header class="pw-top"><h1>{{ .Title }}</h1></header>
+            {{- range $ti, $t := $d.themes }}
+            <section class="pw-theme" id="{{ .id }}">
+              <div class="pw-head"><h2>{{ .title }}</h2><button type="button" class="pw-play" data-theme="{{ $ti }}">Play slideshow</button></div>
+              <div class="pw-row" data-dir="{{ if modBool $ti 2 }}1{{ else }}-1{{ end }}">
+                <div class="pw-set">
+                {{- range $pi, $p := .photos }}
+                  <button type="button" class="pw-ph" data-theme="{{ $ti }}" data-i="{{ $pi }}" style="aspect-ratio:{{ .w }}/{{ .h }}"><img src="{{ printf "images/photography/%s-s.jpg" .file | relURL }}" width="{{ .w }}" height="{{ .h }}" alt="{{ .alt }}" loading="lazy" draggable="false"></button>
+                {{- end }}
+                </div>
+              </div>
+            </section>
+            {{- end }}
+            <dialog class="pw-box" id="pw-box" aria-label="Photo viewer">
+              <img id="pw-big" alt="">
+              <div class="pw-bar">
+                <span id="pw-cap"></span>
+                <button type="button" id="pw-prev" aria-label="Previous photo">&#8592;</button>
+                <button type="button" id="pw-auto">Pause</button>
+                <button type="button" id="pw-next" aria-label="Next photo">&#8594;</button>
+                <button type="button" id="pw-close">Close</button>
+              </div>
+            </dialog>
+          </div>
+          <script src="{{ "js/photography.js" | relURL }}" defer></script>
+          {{- end }}
+          END_FILE
+          cat > assets/css/extended/photography.css <<'END_FILE'
+          /* Photography wall. Colours come from palette.css */
+          .main:has(.pw) { max-width: none; width: 100%; padding: 0; overflow-x: clip; }
+          html:has(.pw) { scroll-behavior: smooth; }
+          .pw { --pad: clamp(16px, 4vw, 56px); --rowh: clamp(210px, 40vh, 400px); padding-bottom: 48px; }
+          .pw button { font: inherit; cursor: pointer; }
+          .pw :focus-visible { outline: 2px solid var(--sj-accent); outline-offset: 3px; }
+
+          .pw-top { padding: clamp(48px, 9vw, 112px) var(--pad) clamp(4px, 1vw, 16px); }
+          .pw-top h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+
+          .pw-play { flex: none; background: var(--sj-button); border: 1px solid var(--sj-border); color: var(--sj-ink); border-radius: 6px; padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+          .pw-play:hover { background: var(--sj-hover); border-color: var(--sj-hover); color: var(--sj-on-hover); }
+
+          .pw-theme { padding-top: 40px; scroll-margin-top: 8px; }
+          .pw-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 var(--pad) 14px; }
+          .pw-head h2 { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.01em; }
+          .pw-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; user-select: none; }
+          .pw-row::-webkit-scrollbar { display: none; }
+          .pw-set { display: flex; gap: 10px; flex: none; }
+          .pw-ph { flex: none; height: var(--rowh); padding: 0; border: 0; background: var(--sj-surface); overflow: hidden; }
+          .pw-ph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: transform .6s ease; }
+          .pw-ph:hover img { transform: scale(1.04); }
+          .pw-ph:focus-visible { outline-offset: -3px; }
+
+          .pw-box { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #08090b; }
+          .pw-box[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+          #pw-big { width: 100%; height: 100%; object-fit: contain; border-radius: 0; min-height: 0; }
+          #pw-big.in { animation: pw-in .5s ease both; }
+          #pw-big:not([src]) { visibility: hidden; }
+          @keyframes pw-in { from { opacity: 0; transform: scale(.985); } }
+          .pw-bar { display: flex; align-items: center; gap: 8px; padding: 12px var(--pad); }
+          #pw-cap { flex: 1; min-width: 0; font-size: 15px; }
+          .pw-bar button { background: none; border: 1px solid #3a3e47; color: #e9e9ec; border-radius: 6px; min-height: 42px; min-width: 42px; padding: 0 12px; font-size: 15px; }
+          .pw-bar button:hover { background: var(--sj-hover); border-color: var(--sj-hover); color: #fff; }
+
+          @media (max-width: 640px) {
+            .pw-bar { flex-wrap: wrap; }
+            #pw-cap { flex-basis: 100%; }
+          }
+          @media (prefers-reduced-motion: reduce) { html:has(.pw) { scroll-behavior: auto; } .pw-ph img { transition: none; } #pw-big.in { animation: none; } }
+          END_FILE
+          cat > static/js/photography.js <<'END_FILE'
+          (() => {
+            const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+            const still = matchMedia('(prefers-reduced-motion: reduce)');
+            let moving = !still.matches;
+
+            // Moving rows: each row is a normal scroller that drifts, so swiping and dragging still work.
+            const rows = $$('.pw-row').map(el => {
+              const set = $('.pw-set', el), dir = +el.dataset.dir;
+              const r = { el, set, dir, pos: null, hold: false, seen: false, until: 0 };
+              const clone = () => {
+                const c = set.cloneNode(true);
+                c.setAttribute('aria-hidden', 'true');
+                $$('button', c).forEach(b => b.tabIndex = -1);
+                $$('img', c).forEach(i => i.alt = '');
+                el.append(c);
+              };
+              const fill = () => { while (el.children.length < 2 || el.scrollWidth < set.offsetWidth + el.clientWidth + 40) { if (!set.offsetWidth || el.children.length > 8) break; clone(); } };
+              fill(); addEventListener('resize', fill);
+              const wait = ms => { r.until = performance.now() + ms; r.pos = null; };
+              el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') r.hold = true; });
+              el.addEventListener('pointerleave', () => { r.hold = false; });
+              el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) r.hold = true; });
+              el.addEventListener('focusout', () => { r.hold = false; });
+              el.addEventListener('wheel', () => wait(1500), { passive: true });
+              el.addEventListener('touchstart', () => wait(4000), { passive: true });
+              el.addEventListener('touchmove', () => wait(3000), { passive: true });
+              let sx = null, sl = 0, moved = false;
+              el.addEventListener('mousedown', e => { sx = e.clientX; sl = el.scrollLeft; moved = false; });
+              addEventListener('mousemove', e => { if (sx === null) return; const d = e.clientX - sx; if (Math.abs(d) > 5) moved = true; if (moved) { el.scrollLeft = sl - d; wait(800); } });
+              addEventListener('mouseup', () => { sx = null; });
+              el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+              return r;
+            });
+            const io = new IntersectionObserver(es => es.forEach(e => { rows.find(r => r.el === e.target).seen = e.isIntersecting; }), { rootMargin: '80px' });
+            rows.forEach(r => io.observe(r.el));
+            let last = 0;
+            const tick = t => {
+              const dt = Math.min(50, t - last); last = t;
+              if (moving && !box.open) for (const r of rows) {
+                if (!r.seen || r.hold || t < r.until) { r.pos = null; continue; }
+                const w = r.set.offsetWidth + parseFloat(getComputedStyle(r.el).columnGap || 0);
+                if (r.pos === null) r.pos = r.el.scrollLeft;
+                r.pos += r.dir * dt * 0.032;
+                if (r.pos >= w) r.pos -= w; else if (r.pos < 0) r.pos += w;
+                r.el.scrollLeft = r.pos;
+              }
+              requestAnimationFrame(tick);
+            };
+
+            still.addEventListener('change', e => { moving = !e.matches; });
+
+            // Full-screen slideshow
+            const box = $('#pw-box'), big = $('#pw-big'), cap = $('#pw-cap'), auto = $('#pw-auto');
+            const sets = $$('.pw-theme').map(s => ({ title: $('h2', s).textContent, ph: $$('.pw-set:first-child img', s).map(i => ({ src: i.getAttribute('src').replace(/-s\.jpg/, '.jpg'), alt: i.alt })) }));
+            let T = 0, I = 0, timer = 0, playing = false;
+            const sched = () => { clearTimeout(timer); if (playing && box.open) timer = setTimeout(() => show(I + 1), 4500); };
+            const show = i => {
+              const s = sets[T]; I = (i + s.ph.length) % s.ph.length;
+              const p = s.ph[I], pre = new Image();
+              const put = () => { if (sets[T].ph[I] !== p) return; big.src = p.src; big.alt = p.alt; big.classList.remove('in'); void big.offsetWidth; big.classList.add('in'); sched(); };
+              clearTimeout(timer); pre.onload = pre.onerror = put; pre.src = p.src;
+              cap.textContent = `${s.title}, ${I + 1} of ${s.ph.length}`;
+              new Image().src = s.ph[(I + 1) % s.ph.length].src;
+            };
+            const setPlay = on => { playing = on; auto.textContent = on ? 'Pause' : 'Play'; sched(); };
+            const open = (t, i, play) => { T = t; big.removeAttribute('src'); box.showModal(); document.documentElement.style.overflow = 'hidden'; setPlay(play); show(i); };
+            $('#pw').addEventListener('click', e => {
+              const p = e.target.closest('.pw-ph'), b = e.target.closest('.pw-play');
+              if (p) open(+p.dataset.theme, +p.dataset.i, false); else if (b) open(+b.dataset.theme, 0, true);
+            });
+            $('#pw-prev').onclick = () => show(I - 1);
+            $('#pw-next').onclick = () => show(I + 1);
+            auto.onclick = () => setPlay(!playing);
+            $('#pw-close').onclick = () => box.close();
+            box.addEventListener('close', () => { clearTimeout(timer); document.documentElement.style.overflow = ''; });
+            box.addEventListener('click', e => { if (e.target === box) box.close(); });
+            box.addEventListener('keydown', e => {
+              if (e.key === 'ArrowRight') show(I + 1); else if (e.key === 'ArrowLeft') show(I - 1);
+            });
+            let tx = null;
+            box.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+            box.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 45) show(I + (d < 0 ? 1 : -1)); });
+
+            requestAnimationFrame(tick);
+          })();
+          END_FILE
+      - name: Copy photos
+        run: |
+          pip install -q pillow
+          python3 - <<'END_PY'
+          import io, json, os, re, urllib.request
+          from PIL import Image, ImageOps
+          ORDER = """bw-01 bw-02 bw-03 bw-04 bombay-01 bombay-02 bombay-03 streets-01 streets-02 sea-01 sea-02
+          temples-01 temples-02 temples-03 temples-04 temples-05 temples-06 temples-07 sea-03 bombay-04 bombay-05
+          streets-03 bombay-06 bw-05 light-04 light-05 sea-04 bw-06 sea-05 sea-06 bombay-07 bw-07 flowers-01
+          bombay-08 quiet-01 light-01 light-02 light-03 quiet-02 quiet-03 sea-07 quiet-04 bw-08 flowers-02
+          flowers-03 flowers-04 flowers-05 flowers-06 quiet-06 quiet-05 quiet-07 streets-04 bw-09 streets-05
+          streets-06 sea-08 sea-09 flamingo-01 flamingo-02 flamingo-03 flamingo-04 flamingo-05 flamingo-06
+          bappa-01 bappa-02 bappa-03 bappa-04 bappa-05 bappa-06 bombay-09 sea-10""".split()
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+          link = json.load(open(os.environ["GITHUB_EVENT_PATH"]))["inputs"]["link"].strip()
+          page = get(link).decode("utf8", "replace")
+          found, seen = [], set()
+          for k, u, w, h in re.findall(r'\["(AF1Qip[^"]+)",\["(https://lh3\.googleusercontent\.com/pw/[^"=]+)[^"]*",(\d+),(\d+)', page):
+              if u not in seen:
+                  seen.add(u); found.append((u, int(w) / int(h)))
+          print("photos found:", len(found))
+          assert len(found) == len(ORDER), "wrong number of photos"
+          shape = {f: int(w) / int(h) for f, w, h in re.findall(r"file: ([\w-]+), w: (\d+), h: (\d+)", open("data/photography.yaml").read())}
+          bad = [n for n, (u, r) in zip(ORDER, found) if abs(shape[n] - r) > 0.04]
+          assert not bad, f"shape mismatch: {bad}"
+          out = "static/images/photography"
+          os.makedirs(out, exist_ok=True)
+          for n, (u, r) in zip(ORDER, found):
+              im = Image.open(io.BytesIO(get(u + "=w1600-h1600")))
+              icc = im.info.get("icc_profile")
+              im = ImageOps.exif_transpose(im).convert("RGB")
+              im.info.clear()
+              for name, size, q in ((n, (1600, 1600), 86), (n + "-s", (1400, 800), 80)):
+                  c = im.copy(); c.thumbnail(size, Image.LANCZOS)
+                  c.save(f"{out}/{name}.jpg", quality=q, progressive=True, optimize=True, icc_profile=icc)
+          print("saved", len(os.listdir(out)), "files")
+          END_PY
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content data layouts assets static
+          git commit -m "Add photography wall"
+          git push
+          gh workflow run hugo.yml --ref main
