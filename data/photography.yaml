@@ -1,0 +1,102 @@
+themes:
+  - id: flamingo
+    title: Flamingo Days
+    photos:
+      - {file: flamingo-06, w: 1600, h: 1068, alt: "Flamingo standing on one leg in water lit orange by the sunset"}
+      - {file: flamingo-01, w: 1068, h: 1600, alt: "Two flamingos wading in calm grey-gold water"}
+      - {file: flamingo-05, w: 1600, h: 1068, alt: "Dense flock of pink flamingos above their reflections"}
+      - {file: flamingo-02, w: 1068, h: 1600, alt: "Flamingo opening its wings on glittering golden water"}
+      - {file: flamingo-04, w: 1068, h: 1600, alt: "Flock of flamingos seen through out-of-focus leaves"}
+      - {file: flamingo-03, w: 1068, h: 1600, alt: "Low sun over a wetland hut, framed by palm leaves"}
+  - id: bombay
+    title: Bombay Icons
+    photos:
+      - {file: bombay-06, w: 1600, h: 1067, alt: "Gateway of India held inside a crystal ball"}
+      - {file: bombay-01, w: 1280, h: 1600, alt: "Taj Mahal Palace corner tower in black and white, a bird flying past"}
+      - {file: bombay-09, w: 1600, h: 1067, alt: "Black and yellow taxi speeding past in streaks of light"}
+      - {file: bombay-07, w: 973, h: 1600, alt: "Red double-decker bus on a dark street"}
+      - {file: bombay-02, w: 1600, h: 900, alt: "Taj Mahal Palace hotel under a violet evening sky"}
+      - {file: bombay-05, w: 1600, h: 1600, alt: "Gothic station facade lit red at night, seen from below"}
+      - {file: bombay-03, w: 1600, h: 1067, alt: "Paper cup on a ledge with the lit Gateway of India behind"}
+      - {file: bombay-04, w: 1280, h: 1600, alt: "Domed Municipal Corporation building against blue sky and cloud"}
+      - {file: bombay-08, w: 1280, h: 1600, alt: "Municipal Corporation building glowing gold and red at night"}
+  - id: sea
+    title: Sea & Golden Hour
+    photos:
+      - {file: sea-03, w: 1584, h: 1600, alt: "Dog resting on rocks under a purple sunset sky"}
+      - {file: sea-01, w: 1600, h: 1067, alt: "Crow and a pair of sunglasses silhouetted against the sun"}
+      - {file: sea-06, w: 962, h: 1600, alt: "Orange evening water seen through a wire fence"}
+      - {file: sea-02, w: 1600, h: 900, alt: "Friends in silhouette by the sea at sunset"}
+      - {file: sea-09, w: 1200, h: 1600, alt: "Small red sun setting over the sea between mangroves"}
+      - {file: sea-05, w: 1600, h: 962, alt: "Tide pools reflecting a pale blue and pink sky"}
+      - {file: sea-08, w: 1600, h: 1200, alt: "Palm trees in silhouette by the sea at dusk"}
+      - {file: sea-10, w: 1200, h: 1600, alt: "Glowing yellow clouds above a colonnaded building"}
+      - {file: sea-04, w: 1600, h: 962, alt: "Sun breaking through storm clouds over the sea"}
+      - {file: sea-07, w: 1600, h: 1067, alt: "Bare tree against a pink and orange sky"}
+  - id: bappa
+    title: Bappa
+    photos:
+      - {file: bappa-04, w: 1068, h: 1600, alt: "Ganpati idol in a red turban"}
+      - {file: bappa-01, w: 1068, h: 1600, alt: "Ganpati idol in profile"}
+      - {file: bappa-05, w: 1600, h: 1067, alt: "Drummer striking a large dhol"}
+      - {file: bappa-03, w: 1068, h: 1600, alt: "Ganpati idol wearing a garland of red flowers"}
+      - {file: bappa-06, w: 1600, h: 1067, alt: "Saffron flags raised in front of a temple"}
+      - {file: bappa-02, w: 1068, h: 1600, alt: "Tall Ganpati idol carried through a street"}
+  - id: streets
+    title: Streets & Local Trains
+    photos:
+      - {file: streets-02, w: 1600, h: 1067, alt: "Curved maroon building with a white lace balcony"}
+      - {file: streets-03, w: 1200, h: 1600, alt: "Two local trains side by side in black and white"}
+      - {file: streets-06, w: 1067, h: 1600, alt: "Bright yellow house with motorbikes parked outside"}
+      - {file: streets-01, w: 1280, h: 1600, alt: "Handcart stacked with sacks in an old city lane"}
+      - {file: streets-04, w: 1200, h: 1600, alt: "Long view down the inside of a metro carriage"}
+      - {file: streets-05, w: 1067, h: 1600, alt: "Wooden balcony of an old house from below"}
+  - id: light
+    title: Playing with Light
+    photos:
+      - {file: light-01, w: 1600, h: 1067, alt: "Infinity sign drawn in light, repeated inside a crystal ball"}
+      - {file: light-04, w: 1067, h: 1600, alt: "Full moon behind a hanging string of bells and cloth birds"}
+      - {file: light-02, w: 1600, h: 1067, alt: "White spiral drawn in light beside a crystal ball"}
+      - {file: light-03, w: 1600, h: 1067, alt: "Lit glass seen from above, like a star map"}
+      - {file: light-05, w: 1600, h: 1067, alt: "Moon glowing through heavy blue clouds"}
+  - id: temples
+    title: Temples & Windmills
+    photos:
+      - {file: temples-06, w: 1600, h: 1200, alt: "Red temple in the middle of a tank, reached by a narrow bridge"}
+      - {file: temples-02, w: 1600, h: 900, alt: "Red and white windmill against a deep blue sky"}
+      - {file: temples-05, w: 1600, h: 900, alt: "Carved stone temple wall between painted red walls"}
+      - {file: temples-07, w: 1600, h: 1280, alt: "Horse standing under trees in long shadows"}
+      - {file: temples-01, w: 1600, h: 900, alt: "Row of windmills on a hazy ridge"}
+      - {file: temples-03, w: 1600, h: 1200, alt: "Sun setting beside a tall mast over a plain"}
+      - {file: temples-04, w: 1600, h: 1200, alt: "Pylon and trees in silhouette at dusk"}
+  - id: bw
+    title: Shapes & Shadows
+    photos:
+      - {file: bw-01, w: 973, h: 1600, alt: "Vaulted cathedral ceiling in black and white"}
+      - {file: bw-06, w: 1280, h: 1600, alt: "Raindrops on a broad leaf"}
+      - {file: bw-07, w: 838, h: 1600, alt: "Guitar strings and sound hole crossed by window shadows"}
+      - {file: bw-02, w: 973, h: 1600, alt: "Glass of water throwing light across a table"}
+      - {file: bw-08, w: 1200, h: 1600, alt: "Old dusty light bulb against a pale sky"}
+      - {file: bw-03, w: 973, h: 1600, alt: "Empty armchairs in a dark room by bright windows"}
+      - {file: bw-09, w: 900, h: 1600, alt: "Glass of wine in a dark room with bookshelves"}
+      - {file: bw-04, w: 962, h: 1600, alt: "Glass on a textured table in a band of sunlight"}
+      - {file: bw-05, w: 838, h: 1600, alt: "Open book in dappled light"}
+  - id: flowers
+    title: Flowers & Macro
+    photos:
+      - {file: flowers-05, w: 1200, h: 1600, alt: "Bright pink water lily above floating leaves"}
+      - {file: flowers-02, w: 1600, h: 1200, alt: "Close-up of a red hibiscus stamen"}
+      - {file: flowers-04, w: 1200, h: 1600, alt: "Yellow lily pads scattered on dark water"}
+      - {file: flowers-06, w: 1200, h: 1600, alt: "Peach water lily among dark green leaves"}
+      - {file: flowers-01, w: 838, h: 1600, alt: "Water drops along a long green leaf"}
+      - {file: flowers-03, w: 1200, h: 1600, alt: "Pink zinnia with a ring of yellow florets"}
+  - id: quiet
+    title: Tiny Details & Quiet Corners
+    photos:
+      - {file: quiet-07, w: 900, h: 1600, alt: "Spiral stairwell rising to a latticed window"}
+      - {file: quiet-04, w: 900, h: 1600, alt: "Single match head, close up"}
+      - {file: quiet-06, w: 1200, h: 1600, alt: "Sky framed by concrete buildings, seen from the ground"}
+      - {file: quiet-05, w: 1200, h: 1600, alt: "Misty green valley with a thin stream"}
+      - {file: quiet-03, w: 838, h: 1600, alt: "Rows of small metal beads catching the light"}
+      - {file: quiet-01, w: 838, h: 1600, alt: "Watch face with rose-gold hands"}
+      - {file: quiet-02, w: 838, h: 1600, alt: "Close-up of an almond's veined skin"}

@@ -1,0 +1,29 @@
+{{- define "main" }}
+{{- $d := site.Data.photography }}
+<div class="pw" id="pw">
+  <header class="pw-top"><h1>{{ .Title }}</h1></header>
+  {{- range $ti, $t := $d.themes }}
+  <section class="pw-theme" id="{{ .id }}">
+    <div class="pw-head"><h2>{{ .title }}</h2><button type="button" class="pw-play" data-theme="{{ $ti }}">Play slideshow</button></div>
+    <div class="pw-row" data-dir="{{ if modBool $ti 2 }}1{{ else }}-1{{ end }}">
+      <div class="pw-set">
+      {{- range $pi, $p := .photos }}
+        <button type="button" class="pw-ph" data-theme="{{ $ti }}" data-i="{{ $pi }}" style="aspect-ratio:{{ .w }}/{{ .h }}"><img src="{{ printf "images/photography/%s-s.jpg" .file | relURL }}" width="{{ .w }}" height="{{ .h }}" alt="{{ .alt }}" loading="lazy" draggable="false"></button>
+      {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  <dialog class="pw-box" id="pw-box" aria-label="Photo viewer">
+    <img id="pw-big" alt="">
+    <div class="pw-bar">
+      <span id="pw-cap"></span>
+      <button type="button" id="pw-prev" aria-label="Previous photo">&#8592;</button>
+      <button type="button" id="pw-auto">Pause</button>
+      <button type="button" id="pw-next" aria-label="Next photo">&#8594;</button>
+      <button type="button" id="pw-close">Close</button>
+    </div>
+  </dialog>
+</div>
+<script src="{{ "js/photography.js" | relURL }}" defer></script>
+{{- end }}
